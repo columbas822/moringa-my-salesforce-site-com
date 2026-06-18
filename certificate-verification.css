@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap');
+
+:root{
+  --bg:#0b0b0c;
+  --card-bg:#1c1c1e;
+  --heading-blue:#bfe4f6;
+  --orange:#f5821f;
+  --orange-dark:#d96b0c;
+  --text-main:#eeeeee;
+  --text-muted:#9a9a9a;
+  --green:#33c98e;
+  --gold-light:#f6dd8e;
+  --gold-mid:#e0a83e;
+  --gold-dark:#9c6c1d;
+  --ribbon:#7a1414;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:'Poppins', sans-serif;
+  color:var(--text-main);
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* soft ambient glow, top right of page */
+body::before{
+  content:"";
+  position:fixed;
+  top:-60px;
+  right:-60px;
+  width:220px;
+  height:220px;
+  background:radial-gradient(circle, rgba(160,30,30,0.55), transparent 70%);
+  filter:blur(20px);
+  pointer-events:none;
+}
+
+.page{
+  display:flex;
+  justify-content:center;
+  padding:40px 20px 70px;
+}
+
+.card{
+  position:relative;
+  width:100%;
+  max-width:680px;
+  background:var(--card-bg);
+  border-radius:18px;
+  padding:48px 42px 40px;
+  overflow:hidden;
+}
+
+/* ---------- header ---------- */
+.card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.logo{ display:flex; align-items:center; gap:10px; }
+.logo img{ width:42px; height:32px; object-fit:contain; }
+
+.logo-text{ display:flex; flex-direction:column; line-height:1.1; }
+.logo-text .top{
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:1px;
+  color:#3498db;
+}
+.logo-text .sub{
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--text-muted);
+  margin-top:2px;
+}
+
+/* badge sits partly above the card edge */
+.badge-wrap{
+  position:absolute;
+  top:-22px;
+  right:44px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.ribbon{ position:relative; width:60px; height:45px; }
+.ribbon::before,
+.ribbon::after{
+  content:"";
+  position:absolute;
+  top:0;
+  width:20px;
+  height:48px;
+  background:linear-gradient(180deg, var(--ribbon), #4a0c0c);
+  clip-path:polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+}
+.ribbon::before{ left:8px;  transform:rotate(-10deg); }
+.ribbon::after { left:30px; transform:rotate(10deg); }
+
+.medal{
+  position:relative;
+  margin-top:-30px;
+  width:84px;
+  height:84px;
+  border-radius:0;
+  background:none;
+  border:none;
+  box-shadow:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.medal img{ width:84px; height:84px; object-fit:contain; }
+
+/* ---------- title / name ---------- */
+.title{
+  text-align:center;
+  color:var(--heading-blue);
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  margin:34px 0 28px;
+}
+
+.verified-label{
+  color:var(--text-muted);
+  font-size:13px;
+  letter-spacing:1px;
+  margin:0 0 6px;
+}
+
+.name{
+  text-align:center;
+  font-family:'Caveat', cursive;
+  font-weight:700;
+  font-size:46px;
+  color:var(--orange);
+  margin:0 0 26px;
+}
+
+.description{
+  font-size:15px;
+  line-height:1.6;
+  color:var(--text-main);
+  margin:0 0 30px;
+}
+.description strong{ color:#ffffff; font-weight:700; }
+
+/* ---------- details row ---------- */
+.details-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:24px;
+  flex-wrap:wrap;
+  margin-bottom:36px;
+}
+
+.details-col{ flex:1; min-width:240px; font-size:14px; line-height:1.7; }
+.details-col p{ margin:0 0 10px; }
+.details-col strong{ color:#ffffff; }
+.skillset{ color:var(--text-main); }
+
+.approved-col{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+  padding-top:2px;
+}
+.check-circle{
+  width:24px; height:24px;
+  border-radius:50%;
+  background:var(--green);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.check-circle svg{ width:14px; height:14px; }
+.approved-text{ font-weight:700; font-size:16px; color:#ffffff; }
+
+/* ---------- signature ---------- */
+.signature-block{ text-align:center; margin-bottom:34px; }
+.signature-block img{ height:60px; margin-bottom:6px; }
+.signature-img{
+  font-family:'Caveat', cursive;
+  font-size:32px;
+  color:#6b6b6b;
+  margin-bottom:6px;
+}
+.signature-name{ font-size:14px; color:var(--text-main); margin:0; }
+
+/* ---------- footer ---------- */
+.footer-row{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  font-size:12px;
+  color:var(--text-muted);
+}
+
+/* ---------- decorative circuit, bottom right of card ---------- */
+.deco{
+  position:absolute;
+  right:-30px;
+  bottom:-22px;
+  opacity:0.9;
+  pointer-events:none;
+  width:150px;
+  height:auto;
+}
+
+@media (max-width:480px){
+  .card{ padding:42px 24px 32px; }
+  .title{ font-size:21px; }
+  .name{ font-size:36px; }
+  .badge-wrap{ right:24px; }
+  .footer-row{ flex-direction:column; gap:4px; }
+}
